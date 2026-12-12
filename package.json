@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "node scripts/build-cloud.mjs && node --check public/app.js && node --check public/model.js && node --check public/features.js",
+    "build": "node scripts/build-cloud.mjs && node --check public/app.js && node --check public/model.js && node --check public/features.js && node --check public/timer.js",
     "test": "node --test",
     "predev": "node scripts/build-cloud.mjs"
   },
