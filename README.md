@@ -23,7 +23,7 @@ Open http://localhost:5173.
 
 ## Vercel
 
-Import this repository from GitHub in Vercel. Use Other as the framework preset, repository root as root directory, `npm run build` as build command, and `public` as output directory. Guest mode requires no environment variables. To enable accounts, configure Supabase as below. Deploy main. Browser data is specific to the deployment domain and browser profile.
+Import this repository from GitHub in Vercel. Use Other as the framework preset, repository root as root directory, `npm run build` as build command, and `public` as output directory. Production deployments require Supabase credentials to prevent accidentally publishing a guest-only build. Local guest mode needs no environment variables. Deploy main. Browser data is specific to the deployment domain and browser profile.
 
 ## Tracking definitions
 
@@ -38,7 +38,7 @@ Revision schedules automatically start when theory is completed (including previ
 1. Create a Supabase project at https://supabase.com/dashboard.
 2. Open SQL Editor and execute `supabase/schema.sql`. It creates one JSON snapshot per user and enables row-level security. No service-role key is used in the browser.
 3. In project settings copy the HTTPS project URL and **publishable key** (starts with `sb_publishable_`). Never use a secret/service-role key.
-4. Add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Vercel project environment variables, then redeploy. Locally copy `.env.example` to `.env.local` and fill both values. Run npm install and npm run dev.
+4. The Vercel integration's `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are supported directly. Alternatively set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. The complete integration pair takes precedence. Make sure the variables are enabled for Production, then redeploy. Locally copy `.env.example` to `.env.local` and fill both values. Run npm install and npm run dev.
 5. In Supabase Authentication URL Configuration, set Site URL to the deployed HTTPS URL and allow the deployed origin (and http://localhost:5173/ for local development). Enable email/password signup and confirmation. Configure SMTP for reliable production signup email.
 6. Open the tracker. With Supabase configured, a dedicated login screen appears. Create an account, verify email and sign in. Password recovery returns to the same origin and prompts for a new password. Continue as guest is optional; use Account & backup to sign in later. On a new account you can explicitly copy guest progress. Existing cloud progress loads automatically.
 
