@@ -27,3 +27,7 @@ Import this repository from GitHub in Vercel. Use Other as the framework preset,
 ## Tracking definitions
 
 A topic is ready when theory is marked complete, a positive PYQ target has been reached, and at least one topic test is recorded. PYQ counts and planner actuals are independently entered; logging a test automatically updates test coverage but does not silently change daily goals. Scores are entered after any negative marking and comparisons use percentage points. Scores of different tests are not necessarily comparable in difficulty. All daily dates use India Standard Time.
+
+## Preparation tools
+
+Revision schedules automatically start when theory is completed (including previously completed topics on upgrade). Recall intervals are 1, 3, 7, 14, 30, 60 and 90 days. Weak topics use the latest three topic-test percentages (below 60%) and unresolved mistakes. Study time is manually logged, and reports cover rolling 7 or 30 days. Exam and syllabus dates are user-defined; no unverified exam date is hardcoded. Older backups are accepted and upgraded in memory.
