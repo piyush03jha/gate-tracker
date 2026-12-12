@@ -6,13 +6,14 @@ A responsive, private-by-default personal GATE study tracker. Preloaded with the
 - Daily planner: date-specific targets and actual quantities, completion rate, notes and optional subject/topic links. Copy remaining work to another day without changing history.
 - Tests: topic, subject, mixed (two or more subjects), full mock; scores, total marks, correct/wrong/skipped questions and notes.
 - Analytics: normalized scores, latest/best/average, change versus previous test of the same type, subject readiness and seven-day target completion.
-- Backup: export and restore JSON. Data is stored locally in the browser, per site origin; no login, server or cross-device sync. Clearing site storage can erase data. Export backups regularly.
+- Backup: export and restore JSON. Data is stored locally in the browser, per site origin; guest mode works locally; optional Supabase authentication and cross-device sync are available. Export backups regularly.
 
 ## Local development
 
-Requires Node.js 20+ (no npm dependencies).
+Requires Node.js 22+ and npm.
 
 ```sh
+npm install
 npm run dev
 npm test
 npm run build
@@ -22,7 +23,7 @@ Open http://localhost:5173.
 
 ## Vercel
 
-Import this repository from GitHub in Vercel. Use Other as the framework preset, repository root as root directory, `npm run build` as build command, and `public` as output directory. No environment variables are needed. Deploy main. Browser data is specific to the deployment domain and browser profile.
+Import this repository from GitHub in Vercel. Use Other as the framework preset, repository root as root directory, `npm run build` as build command, and `public` as output directory. Guest mode requires no environment variables. To enable accounts, configure Supabase as below. Deploy main. Browser data is specific to the deployment domain and browser profile.
 
 ## Tracking definitions
 
@@ -31,3 +32,14 @@ A topic is ready when theory is marked complete, a positive PYQ target has been 
 ## Preparation tools
 
 Revision schedules automatically start when theory is completed (including previously completed topics on upgrade). Recall intervals are 1, 3, 7, 14, 30, 60 and 90 days. Weak topics use the latest three topic-test percentages (below 60%) and unresolved mistakes. Study time is manually logged, and reports cover rolling 7 or 30 days. Exam and syllabus dates are user-defined; no unverified exam date is hardcoded. Older backups are accepted and upgraded in memory.
+
+## Cloud accounts & sync (Supabase)
+
+1. Create a Supabase project at https://supabase.com/dashboard.
+2. Open SQL Editor and execute `supabase/schema.sql`. It creates one JSON snapshot per user and enables row-level security. No service-role key is used in the browser.
+3. In project settings copy the HTTPS project URL and **publishable key** (starts with `sb_publishable_`). Never use a secret/service-role key.
+4. Add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Vercel project environment variables, then redeploy. Locally copy `.env.example` to `.env.local` and fill both values. Run npm install and npm run dev.
+5. In Supabase Authentication URL Configuration, set Site URL to the deployed HTTPS URL and allow the deployed origin (and http://localhost:5173/ for local development). Enable email/password signup and confirmation. Configure SMTP for reliable production signup email.
+6. In the tracker, open Account & backup, sign up, verify email and sign in. On a new account you can explicitly copy guest progress. Existing cloud progress loads automatically.
+
+Local saves queue cloud synchronization. Revision-based conditional updates detect conflicts; use Account & backup to choose the cloud or device copy after exporting backups. This is snapshot synchronization, not field-level merging or real-time collaboration. Avoid simultaneous editing in multiple tabs. Unsynced account data is cached separately from guest data; use the same account and origin to recover it. Sign out on shared devices; local account cache remains on that device. Configuration is public by design, protected by Supabase RLS. No deployment or database is provisioned automatically.
