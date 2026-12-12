@@ -1,6 +1,6 @@
 # GATE Tracker
 
-A responsive, private-by-default personal GATE study tracker. Preloaded with the supplied GATE CS & IT syllabus (12 subjects, 59 topics), including separate C Programming and Data Structures and only the first three Engineering Mathematics topics. New browser profiles start with this syllabus; existing users can choose **Subjects → Load GATE CS syllabus** to add missing topics without replacing their saved progress. All subjects and topics remain editable. PYQ targets start unset.
+A responsive, private-by-default personal GATE study tracker. Preloaded with the supplied GATE CS & IT syllabus (13 subjects, 63 topics), including General Aptitude (Quantitative, Analytical, Spatial and Verbal), separate C Programming and Data Structures and only the first three Engineering Mathematics topics. New browser profiles start with this syllabus; existing users can choose **Subjects → Load GATE CS syllabus** to add missing topics without replacing their saved progress. All subjects and topics remain editable. PYQ targets start unset.
 
 - Subjects: theory completion, PYQ target/solved counts, topic test completion derived from test history, subject and mixed test counts.
 - Daily planner: date-specific targets and actual quantities, completion rate, notes and optional subject/topic links. Copy remaining work to another day without changing history.

@@ -148,7 +148,8 @@ const GATE_CS_SYLLABUS = [
       "Basic Calculus",
       "Probability and Statistics"
     ]
-  ]
+  ],
+  ["ga", "General Aptitude", ["Quantitative Aptitude", "Analytical Aptitude", "Spatial Aptitude", "Verbal Aptitude"]]
 ];
 
 export function mergeGateSyllabus(state) {
@@ -157,7 +158,7 @@ export function mergeGateSyllabus(state) {
   const subjectIds = new Set(next.subjects.map(s => s.id));
   const topicIds = new Set(next.subjects.flatMap(s => s.topics.map(t => t.id)));
   const uniqueId = (base, used) => { let candidate = base, i = 2; while (used.has(candidate)) candidate = base + '-' + i++; used.add(candidate); return candidate; };
-  const aliases = {dbms:['DBMS','Database Management Systems'],os:['OS','Operating Systems'],cn:['CN'],coa:['COA'],c:['C','Programming in C','C Language'],ds:['DS'],algo:['DAA'],cd:['CD'],toc:['TOC'],dl:['DL','Digital Electronics'],dm:['DM'],em:['EM','Engineering Maths']};
+  const aliases = {dbms:['DBMS','Database Management Systems'],os:['OS','Operating Systems'],cn:['CN'],coa:['COA'],c:['C','Programming in C','C Language'],ds:['DS'],algo:['DAA'],cd:['CD'],toc:['TOC'],dl:['DL','Digital Electronics'],dm:['DM'],em:['EM','Engineering Maths'],ga:['GA','Aptitude']};
   for (const [code, name, names] of GATE_CS_SYLLABUS) {
     const match = [name, ...(aliases[code] || [])].map(normalize);
     let subject = next.subjects.find(s => match.includes(normalize(s.name)));
