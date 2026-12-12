@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {blank,dayKey,percent,taskStats,topicReady,testSeries,summary,subjectStats,validState} from '../public/model.js';
+test('IST midnight',()=>assert.equal(dayKey(new Date('2026-12-11T18:30:00Z')),'2026-12-12'));
+test('empty and task completion',()=>{assert.equal(validState(blank()),true);assert.equal(percent(1,3),33);assert.deepEqual(taskStats([{actual:4,target:4},{actual:1,target:3}]),{total:2,done:1,rate:50})});
+test('mock scores normalized and ordered',()=>{const a=[{type:'full',date:'2026-12-03',score:30,max:50},{type:'full',date:'2026-12-01',score:40,max:100},{type:'topic',date:'2026-12-02',score:90,max:100}];assert.equal(summary(a).change,20);assert.equal(summary(a).average,50);assert.equal(testSeries(a).length,2)});
+test('topic ready requires theory, PYQs and test',()=>{const t={id:'t',theory:true,pyqDone:10,pyqTarget:10};assert.equal(topicReady(t,[]),false);assert.equal(topicReady(t,[{type:'topic',topicId:'t'}]),true);assert.equal(topicReady({...t,pyqTarget:0},[{type:'topic',topicId:'t'}]),false)});
+test('invalid backups rejected',()=>{assert.equal(validState({version:1,subjects:[],tasks:[null],tests:[]}),false);assert.equal(validState({...blank(),subjects:[{id:'s',name:'Control',topics:[{id:'t',name:'Root locus',theory:false,pyqDone:-1,pyqTarget:10}]}]}),false)});
